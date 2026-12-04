@@ -62,3 +62,15 @@ jobs:
           path: ${{ runner.temp }}/trivy-sanitized.json
           retention-days: 7
           if-no-files-found: warn
+
+  docker-quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Report Dockerfile best-practice issues (non-blocking)
+        uses: hadolint/hadolint-action@06be81baf89a55ffd0e24b8f04a4185738dd3387 # v3.5.0
+        continue-on-error: true
+        with:
+          dockerfile: Dockerfile
+          no-fail: true
